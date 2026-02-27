@@ -88,7 +88,7 @@ Navigate: The app will output several batches. Clicking "Abrir no Maps" will ope
 
 ### 👨‍🏫 About the Author
 
-Leonardo Rocha IT Manager, Professor, and Computer Science Researcher.
+Leonardo Rocha, Professor, and Computer Science Researcher.
 
 This project bridges the gap between academic logic algorithms (addressing simplified variations of the Traveling Salesperson Problem) and practical, everyday market needs.
 
