@@ -80,7 +80,8 @@ Navigate: The app will output several batches. Clicking "Abrir no Maps" will ope
 
 ### 💻 Tech Stack
 
-- HTML5 & Vanilla JavaScript (ES6)
+- HTML5 
+- Vanilla JavaScript (ES6)
 - Tailwind CSS - via CDN for rapid prototyping.
 - Lucide Icons - Lightweight, beautiful SVG icons.
 - Github Pages
