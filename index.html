@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roteirizador de Visitas Médicas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen p-4 md:p-8">
+
+    <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <!-- Header -->
+        <div class="bg-blue-600 p-6 text-white flex items-center gap-3">
+            <i data-lucide="map" class="w-8 h-8"></i>
+            <div>
+                <h1 class="text-2xl font-bold">Roteirizador de Visitas</h1>
+                <p class="text-blue-100 text-sm">Otimize a planilha de endereços em rotas do Google Maps</p>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="p-6 space-y-6">
+            
+            <!-- Instruções -->
+            <div class="bg-blue-50 text-blue-800 p-4 rounded-lg text-sm border border-blue-100 flex gap-3">
+                <i data-lucide="info" class="w-5 h-5 shrink-0 mt-0.5"></i>
+                <p><strong>Como usar:</strong> Copie a coluna de endereços da sua planilha do Excel (um endereço por linha) e cole na caixa abaixo. Se quiser, adicione "Londrina, PR" no final de cada um para maior precisão.</p>
+            </div>
+
+            <!-- Input Area -->
+            <div>
+                <label for="addressInput" class="block text-sm font-medium text-slate-700 mb-2">
+                    Cole os endereços aqui (1 por linha):
+                </label>
+                <textarea id="addressInput" rows="8" 
+                    class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all resize-y"
+                    placeholder="Exemplo:&#10;Av. Ayrton Senna da Silva, 400 - Gleba Palhano, Londrina&#10;Rua Senador Souza Naves, 150 - Centro, Londrina&#10;Av. Bandeirantes, 800 - Vila Ipiranga, Londrina"></textarea>
+            </div>
+
+            <!-- Origem (Opcional) -->
+            <div>
+                <label for="startLocation" class="block text-sm font-medium text-slate-700 mb-2">
+                    Ponto de Partida (Opcional - ex: Sua casa ou escritório):
+                </label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-slate-400"></i>
+                    </div>
+                    <input type="text" id="startLocation" 
+                        class="pl-10 w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        placeholder="Ex: Av. Higienópolis, 100, Londrina">
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <button onclick="processAddresses()" 
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors flex justify-center items-center gap-2">
+                <i data-lucide="route" class="w-5 h-5"></i>
+                Gerar Links de Rota
+            </button>
+
+            <!-- Results Area -->
+            <div id="resultsArea" class="hidden space-y-4 mt-8 pt-6 border-t border-slate-200">
+                <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-5 h-5 text-green-500"></i>
+                    Suas rotas estão prontas!
+                </h2>
+                <p class="text-sm text-slate-600 mb-4">O Google Maps aceita no máximo 10 endereços por vez. Dividimos sua lista em lotes para facilitar o dia:</p>
+                
+                <div id="linksContainer" class="space-y-3">
+                    <!-- Links will be injected here via JS -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
